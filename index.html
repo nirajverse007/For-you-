@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rupam Ji Ke Liye 💌</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #fce4ec, #f8bbd0, #e1bee7, #f48fb1);
+            background-size: 400% 400%;
+            animation: bgShift 20s ease infinite;
+            font-family: 'Segoe UI', 'Noto Sans', Tahoma, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        @keyframes bgShift {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        /* Floating Stars */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 4s infinite ease-in-out;
+            opacity: 0;
+            box-shadow: 0 0 12px #fff, 0 0 25px #ffb6c1;
+        }
+
+        @keyframes twinkle {
+            0%, 100% {
+                opacity: 0;
+                transform: scale(0.6);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.5);
+            }
+        }
+
+        /* Main Envelope Card */
+        .envelope {
+            position: relative;
+            z-index: 1;
+            max-width: 700px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(15px);
+            border-radius: 30px;
+            padding: 40px 30px;
+            box-shadow: 0 25px 50px rgba(233, 30, 99, 0.25), 0 0 0 2px rgba(255, 255, 255, 0.6) inset;
+            animation: floatUp 2s ease-out;
+            border: 2px solid rgba(255, 182, 193, 0.5);
+        }
+
+        @keyframes floatUp {
+            from {
+                opacity: 0;
+                transform: translateY(60px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .heart-emoji {
+            text-align: center;
+            font-size: 50px;
+            animation: heartbeat 1.2s infinite ease-in-out;
+            margin-bottom: 5px;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% {
+                transform: scale(1);
+            }
+            30% {
+                transform: scale(1.2);
+            }
+            60% {
+                transform: scale(0.95);
+            }
+        }
+
+        .title {
+            text-align: center;
+            font-size: 2.2em;
+            font-weight: bold;
+            color: #d81b60;
+            margin-bottom: 5px;
+            text-shadow: 1px 1px 10px rgba(255, 182, 193, 0.7);
+            letter-spacing: 1px;
+        }
+
+        .subtitle {
+            text-align: center;
+            font-size: 1em;
+            color: #ad1457;
+            margin-bottom: 25px;
+            font-style: italic;
+            opacity: 0.9;
+        }
+
+        .message-box {
+            background: rgba(255, 235, 238, 0.7);
+            border-left: 5px solid #e91e63;
+            padding: 25px 20px;
+            border-radius: 20px;
+            font-size: 1.05em;
+            line-height: 2;
+            color: #4a1a2e;
+            white-space: pre-wrap;
+            word-break: break-word;
+            box-shadow: 0 8px 20px rgba(233, 30, 99, 0.1);
+            max-height: 500px;
+            overflow-y: auto;
+            scrollbar-width: thin;
+            scrollbar-color: #f48fb1 transparent;
+        }
+
+        .message-box::-webkit-scrollbar {
+            width: 5px;
+        }
+
+        .message-box::-webkit-scrollbar-thumb {
+            background: #f48fb1;
+            border-radius: 10px;
+        }
+
+        .closing {
+            text-align: right;
+            margin-top: 20px;
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #ad1457;
+            animation: fadeSlide 2s ease-in-out;
+        }
+
+        @keyframes fadeSlide {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .floating-petals {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .petal {
+            position: absolute;
+            font-size: 24px;
+            animation: fall linear infinite;
+            opacity: 0.7;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-10vh) rotate(0deg);
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .envelope {
+                padding: 25px 18px;
+            }
+            .title {
+                font-size: 1.8em;
+            }
+            .message-box {
+                font-size: 0.95em;
+                padding: 20px 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Background Music -->
+    <audio autoplay loop muted>
+        <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg">
+        Aapka browser audio support nahi karta.
+    </audio>
+
+    <!-- Floating Stars Container -->
+    <div class="stars" id="starsContainer"></div>
+
+    <!-- Falling Petals -->
+    <div class="floating-petals" id="petalsContainer"></div>
+
+    <!-- Envelope Card -->
+    <div class="envelope">
+        <div class="heart-emoji">💌</div>
+        <div class="title">Rupam Ji ✨</div>
+        <div class="subtitle">• miss you •</div>
+
+        <div class="message-box">
+Hello 👋<br>
+Kaisi ho ji. I hope achhi hongi. Aap bhul gyi ho kya mere ko? yaad bhi nahi krti. Achha nahi hu mai? Ek baat bolu — aapki bahut yaad aati hai, sachhi, jhooth nahi bol raha. Roz sochta hu ki msg karoon, lekin aap to jaise bhul hi gayi ho mere ko.<br><br>
+Waise aap mere liye thoda khaas ho, aur khaas kyu ho woh nahi bataunga. Thoda sa bata deta hu nahi to jyada sochne lag jaogi. Mujhe aapke aane se pehle matlab kuchh socha nahi tha ki kya karunga aage, lekin aap aayi to pata chala ki kya karna hai.<br><br>
+Gussa mat hona, aap bhi jaanti ho mai kuchh galat baatein nahi karta. To be positive. Aur aap bahut yaad aati ho, sachhi. Kasam khaane waali baat maanti ho to — apni kasam kha ke kehta hu, as a friend, aap bahut yaad aati ho. Nahi aapko yaad nahi aata, woh alag baat hai.<br><br>
+Aap bata bhi to sakti ho na — kuchh mai achha nahi hu? ya mera nature hi theek nahi hai? ya kuchh aur karta hu jo aapko achha nahi lagta? To woh sab mai nahi karunga, sachhi.<br><br>
+Aur aapko yaad hai — aap kabhi boli thi ki "😔 mai hamesha dost rahungi teri." Ya shayad bhul gayi hongi. Abhi bhi aap hi sirf dost ho 🥹. Pehle jaise baatein, gussa, woh sab nahi kar sakta dobara.<br><br>
+Pehli baar jab msg kiya tha, tab pata bhi nahi tha ki jisko msg kar raha hu woh ladki hai. Mai sochta bhi nahi hu msg karne ki ladkiyon ko. Aap dost ban gayi. Tab aapne bataya nahi, to shayad nahi karta msg.<br><br>
+Aap bolti ho ki jhooth nahi bolti, lekin aap bolti ho 😔. Khair, jab mann kare tab msg kar dena. Abhi padhai ho rahi hogi to baad mein hi karna, lekin karna please... please 🙏<br><br>
+Pehli baar koi ladki ko dost banaya hu, aur woh bhi itni achhi. I mean, as a friend, aap bahut achhi ho. Aur logon se to achhi hi ho. Aap bhale hi kabhi kabhi thoda gussa ho jati ho ya ignore kar deti ho, lekin fir bhi aap bahut achhi ho.<br><br>
+Mujhe nahi pata aap pura msg padhogi bhi ya nahi, lekin fir bhi likh diya jo mann mein aaya.<br><br>
+Msg karna jab mann kare... I will be waiting for your msg. 💬<br>
+Aur dost to sirf aap hi rahogi, forever. 🤝<br><br>
+Bye 👋<br>
+Take care 🌸
+        </div>
+
+        <div class="closing">
+            — Tumhara dost 💖
+        </div>
+    </div>
+
+    <script>
+        // Create twinkling stars
+        const starsContainer = document.getElementById('starsContainer');
+        for (let i = 0; i < 80; i++) {
+            const star = document.createElement('div');
+            star.classList.add('star');
+            const size = Math.random() * 4 + 2;
+            star.style.width = size + 'px';
+            star.style.height = size + 'px';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.animationDelay = Math.random() * 4 + 's';
+            star.style.animationDuration = (Math.random() * 3 + 3) + 's';
+            starsContainer.appendChild(star);
+        }
+
+        // Create falling petals
+        const petalsContainer = document.getElementById('petalsContainer');
+        const petalEmojis = ['🌸', '💗', '🌷', '🩷', '✨', '💖', '🌺'];
+        setInterval(() => {
+            const petal = document.createElement('div');
+            petal.classList.add('petal');
+            petal.textContent = petalEmojis[Math.floor(Math.random() * petalEmojis.length)];
+            petal.style.left = Math.random() * 100 + '%';
+            petal.style.animationDuration = (Math.random() * 5 + 4) + 's';
+            petal.style.fontSize = (Math.random() * 20 + 14) + 'px';
+            petalsContainer.appendChild(petal);
+
+            setTimeout(() => {
+                petal.remove();
+            }, 8000);
+        }, 600);
+    </script>
+
+</body>
+</html>
